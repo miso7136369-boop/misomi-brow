@@ -250,55 +250,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* 매장 운영시간 — 카드형 블록 (오시는 길 · 예약금 안내) */
-.hours-card {
-  background: linear-gradient(135deg, #fffaf4 0%, #fdeeea 100%);
-  border: 1px solid #f0d9cc;
-  border-radius: 15px;
-  padding: 11px 13px;
-  margin-bottom: 12px;
-  box-shadow: 0 4px 14px rgba(59, 45, 40, 0.04);
-}
-.hours-card-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px 8px;
-}
-.hours-card-row + .hours-card-row { margin-top: 6px; }
-.hours-card-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  color: var(--rose-ink);
-  background: #ffffff;
-  border: 1px solid #f2d5cc;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-.hours-card-time {
-  font-family: 'Bodoni Moda', 'Hahmlet', serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--espresso);
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
-.hours-card-off {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--rose-ink);
-  background: #ffffff;
-  border: 1px dashed #e6bdb4;
-  padding: 2px 9px;
-  border-radius: 999px;
-}
-.hours-card-sub {
-  font-size: 11.5px;
-  color: var(--muted);
-  font-weight: 500;
-}
-
 /* 오시는 길 — 도로명 주소 박스 (맨 위) + 주소 복사 버튼 */
 .addr-box {
   background: linear-gradient(135deg, #fffaf6 0%, #fdf1ee 100%);
@@ -324,8 +275,16 @@ body {
   padding: 2px 8px;
   border-radius: 999px;
 }
+.addr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .addr-text {
   display: block;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 15.5px;
   font-weight: 800;
   color: var(--espresso);
@@ -345,27 +304,28 @@ body {
   line-height: 1.45;
 }
 .addr-copy-btn {
-  display: flex;
+  flex-shrink: 0;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 100%;
-  min-height: 44px;
-  margin-top: 9px;
-  padding: 10px 14px;
+  gap: 3px;
+  min-height: 30px;
+  padding: 5px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--rose-deep);
   color: #ffffff;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 12.5px;
   font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 5px 14px rgba(174, 84, 76, 0.24);
+  box-shadow: 0 3px 8px rgba(174, 84, 76, 0.22);
   transition: transform 0.12s ease, background 0.15s ease;
 }
 .addr-copy-btn:active { transform: scale(0.97); background: #96463f; }
-.addr-copy-btn.copied { background: var(--ok); box-shadow: 0 5px 14px rgba(63, 122, 90, 0.22); }
+.addr-copy-btn.copied { background: var(--ok); box-shadow: 0 3px 8px rgba(63, 122, 90, 0.22); }
 .addr-copy-toast {
   display: none;
   margin-top: 8px;
@@ -379,10 +339,10 @@ body {
 }
 .addr-copy-toast.show { display: block; }
 
-/* Quick Actions — 슬림 4등분 둥근 사각(8px) 버튼 (밑줄 탭과 구분) */
+/* Quick Actions — 슬림 3등분 둥근 사각(10px) 버튼 (밑줄 탭과 구분) */
 .quick-actions {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 5px;
   margin-top: 9px;
 }
@@ -414,33 +374,12 @@ body {
   border: 1px solid #33617C;
   box-shadow: 0 1px 2px rgba(51, 97, 124, 0.22);
 }
-.q-btn.sms {
-  background: #2F7A6F;
-  color: #FFFFFF;
-  border: 1px solid #286A60;
-  box-shadow: 0 1px 2px rgba(40, 106, 96, 0.22);
-}
 .q-btn.insta {
   background: linear-gradient(135deg, #E87A3E 0%, #C93B78 46%, #7E43A8 100%);
   color: #FFFFFF;
   border: 1px solid rgba(126, 67, 168, 0.45);
   text-shadow: 0 1px 1px rgba(84, 26, 46, 0.35);
 }
-.sms-toast {
-  display: none;
-  margin-top: 7px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: #e9f4f1;
-  border: 1px solid #bfe0d7;
-  color: #1f574e;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
-  word-break: keep-all;
-}
-.sms-toast.show { display: block; }
 
 /* Tabs — 파일 바인더 인덱스(챕터) 탭: 상단만 둥근 직사각 + 파스텔 테이프 라인, 가로 1줄 스크롤 */
 .page {
@@ -1050,6 +989,36 @@ body {
   border: 1px solid #F2D900;
 }
 
+/* 예약금 안내 — 계좌번호 옆 인라인 복사 필 버튼 */
+.acct-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.copy-acct-btn.acct-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #ae544c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(174, 84, 76, 0.22);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.copy-acct-btn.acct-pill:active { transform: scale(0.97); background: #96463f; }
+
 /* 예약금 안내 — 슬림 1줄 요약 바 (칙칙한 갈색 제거: 그레이시 핑크/아이보리) */
 #panel-deposit { padding-top: 10px; }
 .deposit-bar {
@@ -1108,22 +1077,6 @@ body {
   transition: transform .18s ease;
 }
 .deposit-bar-main[aria-expanded="true"] .deposit-bar-chev { transform: rotate(180deg); }
-.deposit-bar-copy {
-  flex-shrink: 0;
-  min-height: 30px;
-  padding: 4px 10px;
-  border-radius: 7px;
-  border: 1px solid #ae544c;
-  background: #ae544c;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.deposit-bar-copy:active { opacity: .85; }
 .deposit-bar-more {
   margin-top: -4px;
   margin-bottom: 10px;
@@ -1805,7 +1758,6 @@ body {
   pointer-events: auto;
 }
 #goTopBtn:active { transform: scale(0.94); }
-
 /* === 공개 공식 홈페이지 전용: 원장님 내부 편집 UI는 숨기고 기본 안내 뷰만 노출 === */
 .owner-manage-bar,
 #openTabOrderBtn,
@@ -1839,10 +1791,8 @@ body {
     <div class="quick-actions">
       <a class="q-btn kakao" href="https://pf.kakao.com/_vhxeYK/chat" target="_blank" rel="noopener">카톡 문의</a>
       <a class="q-btn phone" href="tel:010-4159-7899">전화 문의</a>
-      <a class="q-btn sms" href="sms:010-4159-7899" data-sms="010-4159-7899">문자 상담</a>
       <a class="q-btn insta" href="https://www.instagram.com/misomi.brow" target="_blank" rel="noopener">인스타그램</a>
     </div>
-    <div class="sms-toast" id="smsToast" role="status" aria-live="polite"></div>
   </div>
 </header>
 
@@ -2147,10 +2097,6 @@ body {
 
   <!-- 1-C. 관리 방법 안내 -->
   <section class="panel" id="panel-care-after">
-    <div style="background:#fdf6f2;border:1px solid #eedfd6;border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:center;">
-      <div style="font-size:15px;font-weight:700;color:#ae544c;">눈썹 · 입술 관리 방법 안내</div>
-      <div style="font-size:12.5px;color:#6d584f;margin-top:3px;">눈썹 · 입술 시술 후 주의사항을 선택해 주세요</div>
-    </div>
     <div class="seg" role="tablist" style="grid-template-columns:repeat(2,1fr);" id="afterSeg">
       <button class="seg-btn active" data-after="brow">눈썹 관리방법</button>
       <button class="seg-btn" data-after="lip">입술 관리방법</button>
@@ -2592,13 +2538,12 @@ body {
 
   <!-- 0. 예약금 안내 (맨 위 독립 탭) -->
   <section class="panel active" id="panel-deposit">
-    <!-- 예약금 안내 — 슬림 1줄 바: 누르면 상세 펼침 / 계좌 복사 -->
+    <!-- 예약금 안내 — 슬림 1줄 바: 누르면 상세 펼침 -->
     <div class="deposit-bar">
       <button type="button" class="deposit-bar-main" id="depositBarToggle" aria-expanded="false" aria-controls="depositBarMore">
         <span class="deposit-bar-text"><strong>예약금 1인당 2만 원</strong><span class="deposit-bar-dot">·</span><span class="deposit-bar-sub">3시간 내 입금 시 확정</span></span>
         <span class="deposit-bar-chev" aria-hidden="true">▾</span>
       </button>
-      <button type="button" class="copy-acct-btn deposit-bar-copy" data-copy="3333-31-6698-993">계좌 복사</button>
     </div>
     <div class="deposit-bar-more" id="depositBarMore" hidden>
       <div><strong>100% 예약제 · 예약 확정 안내</strong></div>
@@ -2606,31 +2551,18 @@ body {
       <div>3시간 이내 입금 시 예약 확정 · 당일 차액만 결제</div>
     </div>
 
-    <!-- 매장 운영시간 -->
-    <div class="hours-card" role="note" aria-label="매장 운영시간 안내">
-      <div class="hours-card-row">
-        <span class="hours-card-label">운영시간</span>
-        <strong class="hours-card-time">화 ~ 토요일 11:00 ~ 21:00</strong>
-      </div>
-      <div class="hours-card-row">
-        <span class="hours-card-off">일·월요일 정기휴무</span>
-        <span class="hours-card-sub">삼송역 도보 3분 · 4시간 무료주차</span>
-      </div>
-    </div>
-
     <div class="card">
       <div class="card-title-row">
         <h2>입금 계좌 (원터치 복사)</h2>
         <span class="badge" style="background:#fdeef1;color:#9c4a42;border:1px solid #f0cfd4;">카카오뱅크</span>
       </div>
-      <div style="background:#fff8f9;border:1px solid #f2d9dd;border-radius:12px;padding:13px 12px;text-align:center;margin-bottom:10px;user-select:text;-webkit-user-select:text;">
-        <div style="font-size:12.5px;color:#8c5650;margin-bottom:4px;">카카오뱅크 · 예금주 <strong>김미소</strong></div>
-        <div id="depositAcctText" style="font-size:20px;font-weight:800;color:#2f2422;letter-spacing:0.6px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all;">3333-31-6698-993</div>
-        <div style="font-size:11.5px;color:#8c5650;margin-top:4px;">계좌번호를 한 번 누르거나 길게 눌러 복사할 수 있어요</div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
-        <button type="button" class="copy-acct-btn" data-copy="3333-31-6698-993" style="padding:11px 10px;border-radius:11px;border:1px solid #ae544c;background:#ae544c;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">계좌번호 복사</button>
-        <button type="button" class="copy-acct-btn" data-copy="카카오뱅크 김미소 3333-31-6698-993" style="padding:11px 10px;border-radius:11px;border:1px solid #efcfd4;background:#fff4f5;color:#9c4a42;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;">은행+계좌 복사</button>
+      <div style="background:#fff8f9;border:1px solid #f2d9dd;border-radius:12px;padding:13px 12px;margin-bottom:6px;user-select:text;-webkit-user-select:text;">
+        <div style="font-size:12.5px;color:#8c5650;margin-bottom:5px;">카카오뱅크 · 예금주 <strong>김미소</strong></div>
+        <div class="acct-row">
+          <span id="depositAcctText" style="font-size:20px;font-weight:800;color:#2f2422;letter-spacing:0.6px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all;min-width:0;">3333-31-6698-993</span>
+          <button type="button" class="copy-acct-btn acct-pill" data-copy="3333-31-6698-993">복사</button>
+        </div>
+        <div style="font-size:11.5px;color:#8c5650;margin-top:5px;">계좌번호를 한 번 누르거나 길게 눌러 복사할 수 있어요</div>
       </div>
       <div id="copyAcctToast" style="display:none;text-align:center;font-size:12px;font-weight:700;color:#2d6647;background:#e8f3ec;border:1px solid #b7d7c2;border-radius:8px;padding:6px 10px;margin-top:6px;">계좌가 복사·선택됐어요! (안 붙여지면 위 번호를 길게 눌러 복사해 주세요)</div>
     </div>
@@ -3092,15 +3024,40 @@ body {
 
       <!-- 1) 도보용 약도 & 안내 -->
       <div id="map-walk">
-        <!-- 도로명 주소 (맨 위) + 주소 복사 -->
-        <div class="addr-box">
+        <!-- 도로명 주소 (맨 위) + 복사 -->
+        <div class="addr-box" id="walkAddrBox">
           <div class="addr-head"><span class="addr-label">📍 도로명 주소</span></div>
-          <strong class="addr-text" id="walkAddrText">경기 고양시 덕양구 삼송로 222, 1층 133호</strong>
-          <div class="addr-sub">버튼을 누르면 주소가 바로 복사돼요</div>
-          <button type="button" class="addr-copy-btn" data-addr="경기 고양시 덕양구 삼송로 222, 1층 133호">주소 복사</button>
+          <div class="addr-row">
+            <strong class="addr-text" id="walkAddrText">경기 고양시 덕양구 삼송로 222, 1층 133호</strong>
+            <button type="button" class="addr-copy-btn" data-addr="경기 고양시 덕양구 삼송로 222, 1층 133호">복사</button>
+          </div>
+          <div class="addr-sub">복사 버튼을 누르면 주소가 바로 복사돼요</div>
           <div class="addr-copy-toast" role="status" aria-live="polite"></div>
         </div>
-        <div class="map-frame" style="position:relative;margin-bottom:12px;">
+
+        <div class="way-box">
+          <h3 class="way-title">🚶 도보 오시는 길</h3>
+          <div class="way-sub">삼송역 6번 출구 · 도보 3분 · 316m</div>
+          <ol class="way-steps">
+            <li class="way-step">
+              <span class="way-num">1</span>
+              <div class="way-text">6번 출구로 나와 직진한 뒤 <span class="w-red">통일로 사거리 신호등</span>을 건너면 정면에 <span class="w-dark">샤브올데이 건물</span> <span class="w-dark nw">(현대 헤리엇)이</span> 보입니다.</div>
+            </li>
+            <li class="way-step">
+              <span class="way-num">2</span>
+              <div class="way-text">정면 3번 게이트 <span class="w-red">왼쪽 노란 간판 ‘꿀꽈베기’</span>를 지나 <span class="w-red">건물 밖 인도를 따라 더 들어가면</span> <span class="w-dark">‘태양부동산’</span>이 있어요.</div>
+            </li>
+            <li class="way-step">
+              <span class="way-num">3</span>
+              <div class="way-text">바로 <span class="w-red">태양부동산 옆 ‘2번 게이트’</span>로 들어와 <span class="w-red">긴 복도 끝까지 쭉 직진</span>하면 <span class="w-dest">‘미소미 배너’와 1층 133호</span>가 보여요!</div>
+            </li>
+            <li class="way-step">
+              <span class="way-num">4</span>
+              <div class="way-text"><span class="way-alt">다른 길</span>신호등 건너 <span class="w-red">오른쪽 통일로변 인도</span>로 내려와 <span class="w-red">GS프레쉬·KFC 옆 ‘4번 게이트’</span>로 들어와도 <span class="w-dest">미소미 1층 133호</span>로 바로 이어져요!</div>
+            </li>
+          </ol>
+        </div>
+        <div class="map-frame" style="position:relative;margin:0 auto 12px;max-width:264px;">
           <img src="building-front.jpg" alt="삼송역 현대헤리엇 건물 정면" style="width:100%;height:auto;display:block;">
           <svg viewBox="0 0 640 582" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
             <!-- 왼쪽 꿀꽈베기 -> 왼쪽으로 도는 화살표 -->
@@ -3114,11 +3071,11 @@ body {
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
           <div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;">
-            <img src="walk-hall.jpg" alt="2번 게이트 들어와서 쭉 직진" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;">
+            <img src="walk-hall.jpg" alt="2번 게이트 들어와서 쭉 직진" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
             <div style="padding:7px 8px;font-size:11.5px;font-weight:700;color:var(--ink);text-align:center;text-wrap:balance;">① 2번 게이트 들어와서 쭉 직진</div>
           </div>
           <div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;">
-            <img src="walk-shop.jpg" alt="미소미 1층 133호 입구와 배너" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;">
+            <img src="walk-shop.jpg" alt="미소미 1층 133호 입구와 배너" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
             <div style="padding:7px 8px;font-size:11.5px;font-weight:700;color:var(--rose-deep);text-align:center;text-wrap:balance;">② 미소미 배너 · 1층 133호 도착!</div>
           </div>
         </div>
@@ -3288,51 +3245,31 @@ body {
           </div>
         </div>
 
-        <div class="way-box">
-          <h3 class="way-title">🚶 도보 오시는 길</h3>
-          <div class="way-sub">삼송역 6번 출구 · 도보 3분 · 316m</div>
-          <ol class="way-steps">
-            <li class="way-step">
-              <span class="way-num">1</span>
-              <div class="way-text">6번 출구로 나와 직진한 뒤 <span class="w-red">통일로 사거리 신호등</span>을 건너면 정면에 <span class="w-dark">샤브올데이 건물</span> <span class="w-dark nw">(현대 헤리엇)이</span> 보입니다.</div>
-            </li>
-            <li class="way-step">
-              <span class="way-num">2</span>
-              <div class="way-text">정면 3번 게이트 <span class="w-red">왼쪽 노란 간판 ‘꿀꽈베기’</span>를 지나 <span class="w-red">건물 밖 인도를 따라 더 들어가면</span> <span class="w-dark">‘태양부동산’</span>이 있어요.</div>
-            </li>
-            <li class="way-step">
-              <span class="way-num">3</span>
-              <div class="way-text">바로 <span class="w-red">태양부동산 옆 ‘2번 게이트’</span>로 들어와 <span class="w-red">긴 복도 끝까지 쭉 직진</span>하면 <span class="w-dest">‘미소미 배너’와 1층 133호</span>가 보여요!</div>
-            </li>
-            <li class="way-step">
-              <span class="way-num">4</span>
-              <div class="way-text"><span class="way-alt">다른 길</span>신호등 건너 <span class="w-red">오른쪽 통일로변 인도</span>로 내려와 <span class="w-red">GS프레쉬·KFC 옆 ‘4번 게이트’</span>로 들어와도 <span class="w-dest">미소미 1층 133호</span>로 바로 이어져요!</div>
-            </li>
-          </ol>
-        </div>
       </div>
 
       <!-- 2) 차량용 약도 & 안내 -->
       <div id="map-car" style="display:none;">
-        <!-- 도로명 주소 (맨 위) + 주소 복사 -->
-        <div class="addr-box">
+        <!-- 도로명 주소 (맨 위) + 복사 -->
+        <div class="addr-box" id="carAddrBox">
           <div class="addr-head"><span class="addr-label">📍 도로명 주소</span></div>
-          <strong class="addr-text" id="carAddrText">경기 고양시 덕양구 삼송로 222, 1층 133호</strong>
-          <div class="addr-sub">버튼을 누르면 주소가 바로 복사돼요<br>시술 후 차량번호를 말씀해 주세요</div>
-          <button type="button" class="addr-copy-btn" data-addr="경기 고양시 덕양구 삼송로 222, 1층 133호">주소 복사</button>
+          <div class="addr-row">
+            <strong class="addr-text" id="carAddrText">경기 고양시 덕양구 삼송로 222, 1층 133호</strong>
+            <button type="button" class="addr-copy-btn" data-addr="경기 고양시 덕양구 삼송로 222, 1층 133호">복사</button>
+          </div>
+          <div class="addr-sub">복사 버튼을 누르면 주소가 바로 복사돼요<br>시술 후 차량번호를 말씀해 주세요</div>
           <div class="addr-copy-toast" role="status" aria-live="polite"></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
           <div style="background:#FFF;border:1px solid var(--line);border-radius:14px;overflow:hidden;">
             <div style="position:relative;">
-              <img src="car-entry-1.jpg" alt="삼송역 현대 헤리엇 주차장 입구 상가업무 차선" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;">
+              <img src="car-entry-1.jpg" alt="삼송역 현대 헤리엇 주차장 입구 상가업무 차선" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
               <div style="position:absolute;top:8px;left:8px;background:rgba(38,28,24,0.86);color:#FFF;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;">① 주차장 입구</div>
             </div>
             <div style="padding:8px 10px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.4;text-wrap:balance;">왼쪽 <span style="color:#b0544a;">‘상가업무’</span> 차선으로 진입</div>
           </div>
           <div style="background:#FFF;border:1px solid var(--line);border-radius:14px;overflow:hidden;">
             <div style="position:relative;">
-              <img src="car-entry-2.jpg" alt="안쪽 상가업무 차단기 진입로" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;">
+              <img src="car-entry-2.jpg" alt="안쪽 상가업무 차단기 진입로" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
               <div style="position:absolute;top:8px;left:8px;background:rgba(38,28,24,0.86);color:#FFF;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;">② 차단기 갈림길</div>
             </div>
             <div style="padding:8px 10px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.4;text-wrap:balance;">오른쪽 분홍선 <span style="color:#b0544a;">‘상가업무’</span> 진입</div>
@@ -3387,8 +3324,8 @@ body {
         </div>
 
         <div class="way-box">
-          <h3 class="way-title">🚗 차량·주차 후 오시는 길</h3>
-          <div class="way-sub">지하 1~2층 주차 · 4시간 무료</div>
+          <h3 class="way-title">🚗 주차 후 내려서 따라오세요</h3>
+          <div class="way-sub">지하 1층(B1) → 지상 1층(1F) · 4시간 무료</div>
           <ol class="way-steps">
             <li class="way-step">
               <span class="way-num">1</span>
@@ -5073,6 +5010,7 @@ body {
     } catch (e) {}
   }
   document.querySelectorAll('.addr-copy-btn').forEach(function(btn) {
+    btn.setAttribute('data-label', btn.textContent.trim());
     btn.addEventListener('click', function() {
       var txt = btn.getAttribute('data-addr') || '';
       var box = btn.closest('.addr-box');
@@ -5087,12 +5025,12 @@ body {
           if (toast) { toast.textContent = '주소가 복사됐어요! 내비게이션에 붙여넣어 주세요.'; toast.classList.add('show'); }
         } else {
           addrSelectText(txtEl);
-          btn.textContent = '주소를 선택했어요';
+          btn.textContent = '선택됨 ✓';
           btn.classList.add('copied');
           if (toast) { toast.textContent = '주소가 선택됐어요! 길게 눌러 복사해 주세요.'; toast.classList.add('show'); }
         }
         btn._addrTimer = setTimeout(function() {
-          btn.textContent = '주소 복사';
+          btn.textContent = btn.getAttribute('data-label') || '복사';
           btn.classList.remove('copied');
         }, 2000);
         btn._addrToastTimer = setTimeout(function() {
@@ -5104,21 +5042,6 @@ body {
     });
   });
 
-  // 문자 상담 버튼: 앱(WebView)에서는 sms: 링크가 열리지 않아 번호를 복사해 안내 문구를 띄워요
-  document.querySelectorAll('.q-btn.sms').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var num = btn.getAttribute('data-sms') || '';
-      var toast = document.getElementById('smsToast');
-      if (!toast) return;
-      var ok = addrFallbackCopy(num);
-      toast.textContent = ok
-        ? '문자 앱이 안 열리면 ' + num + ' 번호가 복사됐어요! 문자에 붙여넣어 주세요.'
-        : '문자 상담 번호는 ' + num + ' 입니다. 문자 앱에 직접 입력해 주세요.';
-      toast.classList.add('show');
-      if (btn._smsTimer) clearTimeout(btn._smsTimer);
-      btn._smsTimer = setTimeout(function() { toast.classList.remove('show'); }, 5000);
-    });
-  });
 })();
 </script>
 </body>
