@@ -1966,8 +1966,8 @@ body { font-family: var(--bx-sans); font-weight: 400; -webkit-font-smoothing: an
 .hero-bg-img.show { display: block; }
 
 .hero-inner { max-width: 720px; margin: 0 auto; padding: 15px 18px 16px; }
-.hero-top { align-items: flex-end; gap: 10px; text-align: left; }
-.hero-brand { padding-bottom: 0; align-items: flex-start; }
+.hero-top { align-items: flex-end; gap: 10px; text-align: left; margin-bottom: 0; padding-bottom: 0; }
+.hero-brand { padding-bottom: 15px; align-items: flex-start; }
 .hero h1 {
   margin: 0;
   font-family: var(--bx-sans);
@@ -1987,8 +1987,8 @@ body { font-family: var(--bx-sans); font-weight: 400; -webkit-font-smoothing: an
   color: var(--bx-wine);
   white-space: nowrap;
 }
-.mascot-box { width: clamp(94px, 25vw, 112px); height: clamp(94px, 25vw, 112px); }
-.mascot-box img { filter: none; }
+.mascot-box { width: clamp(92px, 28vw, 112px); height: clamp(92px, 28vw, 112px); margin: 0; padding: 0; }
+.mascot-box img { filter: none; display: block; object-fit: contain; object-position: center bottom; }
 html[data-lang="en"] .hero h1 {
   font-family: var(--bx-serif);
   font-size: 24px;
@@ -2000,7 +2000,7 @@ html[data-lang="ja"] .hero h1 { font-family: var(--bx-sans); font-size: 17px; fo
 html[data-lang="en"] .shop-sub, html[data-lang="ja"] .shop-sub { font-size: 12px; line-height: 1.35; }
 
 .hero-hours {
-  margin-top: 13px;
+  margin-top: 0;
   padding: 10px 2px;
   border-radius: 0;
   background: transparent;
@@ -2652,7 +2652,7 @@ html[data-lang="ja"] .hours-time { font-size: 15.5px; letter-spacing: 0; }
   .tabs-scroll-hint { padding: 7px 16px 0; }
 }
 @media (max-width: 360px) {
-  .hero h1 { font-size: 20px; }
+  .hero h1 { font-size: clamp(17.5px, 5.5vw, 20px); }
   .bx-stat dt { font-size: 21px; }
   .bx-owner-photo { flex-basis: 128px; width: 128px; height: 148px; }
   .bx-owner-name { font-size: 20px; }
